@@ -30,6 +30,11 @@ wallpapers/
 *.jpeg
 *.png
 
+# showcase screenshots are the only tracked images
+!docs/screenshots/*.jpg
+!docs/screenshots/*.jpeg
+!docs/screenshots/*.png
+
 # OS
 Thumbs.db
 .DS_Store

@@ -19,6 +19,25 @@ The interesting part is not the bots — it is the glue.
   - `qqbot-record-from-prefs-0.5.5.patch`: experimental; rebuild a lightweight record from `model-prefs.json` so DSH window replies can route through the plugin after a restart. The monitor is the tested path; this patch is kept for reference.
 - **`docs/`** — architecture, QQ platform limits, and the pitfalls found while building this.
 
+## Showcase
+
+Real-machine screenshots from a Windows machine running all three bots on DSH. The bot names in the window titles match the roles above.
+
+**Aesthetic bot** — one image + a five-line critique in a single bubble:
+
+![Aesthetic bot: Met Museum Daumier print with a three-part magazine critique](docs/screenshots/aesthetic-met-print-layout.jpg)
+![Aesthetic bot: sea photography critique](docs/screenshots/aesthetic-photo-critique.jpg)
+
+**Finance bot** — fact/opinion split, glossary terms and a thinking question for every item:
+
+![Finance bot: CSRC regulatory item and Anthropic encryption item](docs/screenshots/fintech-01-02-csrc-anthropic.jpg)
+![Finance bot: Allstate outage item with resilience / RTO glossary and state-machine closeout](docs/screenshots/fintech-03-allstate-rto.png)
+
+**Code bot** — DSH tutoring answers pushed to QQ, including segmented sync:
+
+![Code bot: selection sort explanation and template](docs/screenshots/code-selection-sort-p1093.jpg)
+![Code bot: turn 22 segmented sync, P1739 bracket matching](docs/screenshots/code-sync-turn22-p1739.png)
+
 ## Why
 
 DSH's QQ plugin (0.5.5) creates an in-memory `record` only when a QQ message arrives. After a DSH restart, a restored desktop session has no record, so `outbound.route()` returns early and the reply is silently dropped. The monitor bypasses that by reading the session file and sending directly through the official API, without touching the plugin. The caption patch solves a second, unrelated problem: the QQ media sender otherwise sends an image with no text attached.
