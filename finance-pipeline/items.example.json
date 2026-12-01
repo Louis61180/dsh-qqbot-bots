@@ -1,0 +1,38 @@
+{
+  "note": "Sample metadata only. Run build-items.js for the full live feed, or copy this file to items.json and content.example.json to content.json to demo the daily pipeline.",
+  "items": [
+    {
+      "source_id": "csrc",
+      "source_name": "CSRC",
+      "source_type": "finance",
+      "lang": "zh",
+      "title": "中国证监会严肃查处两起编造传播证券市场误导性信息案件",
+      "link": "https://www.csrc.gov.cn/csrc/c100028/c7673660/content.shtml",
+      "published": "2026-11-27T10:22:30.000Z",
+      "hasTime": true,
+      "desc": "近日，中国证监会对安某、乔某涉嫌编造传播证券市场误导性信息依法做出行政处罚。经查，安某、乔某在网络平"
+    },
+    {
+      "source_id": "verge",
+      "source_name": "The Verge",
+      "source_type": "tech",
+      "lang": "en",
+      "title": "Anthropic says its AI hasn’t broken current encryption standards",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
+      "published": "2026-11-30T23:06:28.000Z",
+      "hasTime": true,
+      "desc": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research, whose goal was dealing with advances in the field, including […]"
+    },
+    {
+      "source_id": "tc",
+      "source_name": "TechCrunch",
+      "source_type": "tech",
+      "lang": "en",
+      "title": "Allstate’s tech outage enters second week as some systems come back online",
+      "link": "https://techcrunch.com/2026/11/30/allstates-tech-outage-enters-second-week-as-some-systems-come-back-online/",
+      "published": "2026-11-30T23:27:25.000Z",
+      "hasTime": true,
+      "desc": "Employees are turning to Reddit for tech support as the insurer has yet to publicly explain what caused the outage."
+    }
+  ]
+}

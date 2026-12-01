@@ -1,0 +1,187 @@
+version: "1.0"
+project: "Northstar"
+purpose: "Fintech knowledge curation"
+daily_target: 3
+daily_max: 3
+daily_terms: 5
+reading_time_minutes: 15
+
+sources:
+  # ---- 首批启用：核心日推源 ----
+  - name: "BIS"
+    url: "https://www.bis.org/"
+    feed: "https://www.bis.org/doclist/all_pressrels.rss"
+    lang: "en"
+    topics: ["payments", "financial_infrastructure", "financial_stability", "digital_currency"]
+    cadence: "irregular"
+    quota: 1
+    enabled: true
+    license_note: "Official RSS. Send metadata, short original summary and canonical link only."
+
+  - name: "Federal Reserve"
+    url: "https://www.federalreserve.gov/"
+    feed: "https://www.federalreserve.gov/feeds/press_all.xml"
+    lang: "en"
+    topics: ["macro", "monetary_policy", "banking", "financial_regulation"]
+    cadence: "weekdays"
+    quota: 1
+    enabled: true
+    license_note: "Official RSS. Summarize public releases; do not reproduce reports."
+
+  - name: "Bank of England"
+    url: "https://www.bankofengland.co.uk/"
+    feed: "https://www.bankofengland.co.uk/rss/news"
+    lang: "en"
+    topics: ["payments", "banking", "regtech", "monetary_policy"]
+    cadence: "several_per_week"
+    quota: 1
+    enabled: true
+    license_note: "Public RSS. Use short summaries and original links."
+
+  - name: "European Central Bank"
+    url: "https://www.ecb.europa.eu/"
+    feed: "https://www.ecb.europa.eu/rss/press.html"
+    lang: "en"
+    topics: ["payments", "digital_euro", "macro", "monetary_policy"]
+    cadence: "irregular"
+    quota: 1
+    enabled: true
+    license_note: "Official RSS. Summarize and link; verify item-level reuse conditions."
+
+  - name: "US SEC"
+    url: "https://www.sec.gov/"
+    feed: "https://www.sec.gov/rss/news/press.xml"
+    lang: "en"
+    topics: ["capital_markets", "regtech", "crypto_regulation", "investor_protection"]
+    cadence: "irregular"
+    quota: 1
+    enabled: true
+    license_note: "Official RSS. Prefer regulatory announcements and public filings; link to originals."
+
+  - name: "People's Bank of China"
+    url: "https://www.pbc.gov.cn/"
+    feed: null
+    lang: "zh"
+    topics: ["monetary_policy", "payments", "digital_rmb", "financial_infrastructure"]
+    cadence: "irregular"
+    quota: 1
+    enabled: true
+    license_note: "Official public pages. RSS/API not verified; parse public pages only if permitted."
+
+  - name: "China Securities Regulatory Commission"
+    url: "https://www.csrc.gov.cn/csrc/c100028/common_xq_list.shtml?tab=02"
+    feed: null
+    lang: "zh"
+    topics: ["capital_markets", "securities_regulation", "regtech"]
+    cadence: "irregular"
+    quota: 1
+    enabled: true
+    license_note: "Official news list. RSS not verified; use public metadata and canonical links."
+
+  - name: "Payment & Clearing Association of China"
+    url: "https://www.pcac.org.cn/"
+    feed: null
+    lang: "zh"
+    topics: ["payments", "financial_infrastructure", "aml", "industry_self_regulation"]
+    cadence: "irregular"
+    quota: 1
+    enabled: true
+    license_note: "Official public pages. RSS/API not verified; do not crawl restricted areas."
+
+  # ---- 第二批：首批稳定后再评估启用 ----
+  - name: "NBER"
+    url: "https://www.nber.org/"
+    feed: "https://www.nber.org/rss/new.xml"
+    lang: "en"
+    topics: ["macro", "capital_markets", "banking", "ai_economics"]
+    cadence: "several_per_week"
+    quota: 1
+    enabled: false
+    license_note: "RSS metadata and abstracts only; check access restrictions on each paper."
+
+  - name: "IMF Finance & Development"
+    url: "https://www.imf.org/en/publications/fandd"
+    feed: null
+    lang: "en"
+    topics: ["macro", "financial_development", "fintech", "ai_finance"]
+    cadence: "quarterly_plus_web"
+    quota: 1
+    enabled: false
+    license_note: "Webpage parsing only after terms review; RSS not verified."
+
+  - name: "Stripe Engineering"
+    url: "https://stripe.dev/engineering"
+    feed: null
+    lang: "en"
+    topics: ["payments", "financial_infrastructure", "ai_finance", "engineering"]
+    cadence: "irregular"
+    quota: 1
+    enabled: false
+    license_note: "Webpage parsing only after terms and robots review; RSS not verified."
+
+  - name: "China Finance 40 Forum"
+    url: "https://www.cf40.org.cn/"
+    feed: null
+    lang: "zh"
+    topics: ["macro", "financial_reform", "capital_markets", "ai_finance"]
+    cadence: "irregular"
+    quota: 1
+    enabled: false
+    license_note: "Public article pages. RSS/API not verified; short summaries and links only."
+
+# ---- 科技源：用于每日 3 条里的「1 条科技」与「1 条金融+科技」的交叉选题 ----
+# 以下 feed 地址需逐条复测；不确定的标「待验证」。优先官方模型发布/科技媒体。
+tech_sources:
+  - name: "Hugging Face Blog"
+    url: "https://huggingface.co/blog"
+    feed: "https://huggingface.co/blog/feed.xml"
+    lang: "en"
+    topics: ["ai_models", "open_source", "research"]
+    cadence: "several_per_week"
+    enabled: true
+    license_note: "Official blog RSS; metadata + short summary + link."
+
+  - name: "TechCrunch"
+    url: "https://techcrunch.com/"
+    feed: "https://techcrunch.com/feed/"
+    lang: "en"
+    topics: ["internet", "startups", "ai", "industry"]
+    cadence: "daily"
+    enabled: true
+    license_note: "Public RSS; metadata + short summary + link."
+
+  - name: "The Verge"
+    url: "https://www.theverge.com/"
+    feed: "https://www.theverge.com/rss/index.xml"
+    lang: "en"
+    topics: ["tech_industry", "internet", "ai", "products"]
+    cadence: "daily"
+    enabled: true
+    license_note: "Public RSS; metadata + short summary + link."
+
+  - name: "OpenAI News"
+    url: "https://openai.com/news/"
+    feed: "https://openai.com/news/rss.xml"
+    lang: "en"
+    topics: ["ai_models", "model_releases", "research"]
+    cadence: "irregular"
+    enabled: true
+    license_note: "Official news page/RSS; RSS待验证；metadata + short summary + link."
+
+  - name: "Google DeepMind Blog"
+    url: "https://deepmind.google/blog/"
+    feed: "https://deepmind.google/blog/rss.xml"
+    lang: "en"
+    topics: ["ai_models", "research", "model_releases"]
+    cadence: "several_per_week"
+    enabled: true
+    license_note: "Official blog; RSS待验证；metadata + short summary + link."
+
+  - name: "MIT Technology Review"
+    url: "https://www.technologyreview.com/"
+    feed: "https://www.technologyreview.com/feed/"
+    lang: "en"
+    topics: ["tech_industry", "ai", "internet", "research"]
+    cadence: "daily"
+    enabled: true
+    license_note: "Public RSS; metadata + short summary + link."

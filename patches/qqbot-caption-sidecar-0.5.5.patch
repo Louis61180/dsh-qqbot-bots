@@ -1,0 +1,57 @@
+diff --git a/lib/media/send-media.js b/lib/media/send-media.js
+index bd4da10..f8000ac 100644
+--- a/lib/media/send-media.js
++++ b/lib/media/send-media.js
+@@ -5,7 +5,7 @@
+  * 同一套扩展名分类与路径白名单，行为不会漂移。
+  */
+ import { stat } from 'node:fs/promises';
+-import { realpathSync } from 'node:fs';
++import { readFileSync, realpathSync } from 'node:fs';
+ import { basename, extname, isAbsolute, join, relative, resolve } from 'node:path';
+ import { MEDIA_ROOT } from "./media-cleaner.js";
+ import { resolveAgentCwd } from "../shared/dirs.js";
+@@ -82,13 +82,23 @@ export async function sendMediaFile(bot, target, filePath, opts = {}) {
+     const fileName = opts.fileName ?? basename(filePath);
+     const ext = extname(filePath).toLowerCase();
+     const source = { localPath: filePath };
++    // 本地补丁（2026-12-01）：同名侧车文件「<文件全名>.caption.txt」作为同一条消息的文字一起发，
++    // 实现「一张图 + 图下评论」在一条 QQ 消息里送达（SDK sendImage/sendVideo/sendVoice 支持 opts.content）。
++    let caption;
++    try {
++        caption = readFileSync(`${filePath}.caption.txt`, 'utf8').trim();
++    }
++    catch {
++        caption = undefined;
++    }
++    const mediaOpts = caption !== undefined && caption !== '' ? { content: caption } : undefined;
+     try {
+         const result = ext === '.gif' || IMAGE_EXTS.has(ext)
+-            ? await bot.sendImage(target, source)
++            ? await bot.sendImage(target, source, mediaOpts)
+             : VIDEO_EXTS.has(ext)
+-                ? await bot.sendVideo(target, source)
++                ? await bot.sendVideo(target, source, mediaOpts)
+                 : VOICE_EXTS.has(ext)
+-                    ? await bot.sendVoice(target, source)
++                    ? await bot.sendVoice(target, source, mediaOpts)
+                     : await bot.sendFile(target, source, { fileName });
+         return {
+             outcome: 'sent',
+diff --git a/lib/gateway/bootstrap.js b/lib/gateway/bootstrap.js
+index 29c737a..549ed2f 100644
+--- a/lib/gateway/bootstrap.js
++++ b/lib/gateway/bootstrap.js
+@@ -84,9 +84,9 @@ export async function bootstrapGateway(ctx, agents, config, logger) {
+     // 包装 bot：让文件发送也走 msgId 兜底 + 被动回复限额管控。
+     // 注意：SDK 文件发送暂不支持 event_id，故 allowEvent=false，跳过 event 候选。
+     const mediaSender = {
+-        sendImage: (target, source) => bot.sendImage(resolveReplyTarget(target, replyLimiter, false), source),
+-        sendVideo: (target, source) => bot.sendVideo(resolveReplyTarget(target, replyLimiter, false), source),
+-        sendVoice: (target, source) => bot.sendVoice(resolveReplyTarget(target, replyLimiter, false), source),
++        sendImage: (target, source, opts) => bot.sendImage(resolveReplyTarget(target, replyLimiter, false), source, opts),
++        sendVideo: (target, source, opts) => bot.sendVideo(resolveReplyTarget(target, replyLimiter, false), source, opts),
++        sendVoice: (target, source, opts) => bot.sendVoice(resolveReplyTarget(target, replyLimiter, false), source, opts),
+         sendFile: (target, source, opts) => bot.sendFile(resolveReplyTarget(target, replyLimiter, false), source, opts),
+     };
+     // 交付物投递：present 声明的文件在轮末发送到当前会话（outbound 路由触发）

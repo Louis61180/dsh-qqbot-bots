@@ -1,0 +1,53 @@
+diff --git a/lib/transport/outbound.js b/lib/transport/outbound.js
+index b1a9fcd..a9241ff 100644
+--- a/lib/transport/outbound.js
++++ b/lib/transport/outbound.js
+@@ -41,7 +41,8 @@ class OutboundRouter {
+         const event = parseEvent(raw);
+         if (event === undefined)
+             return;
+-        const record = this.manager.findBySessionId(session.header.id);
++        const record = this.manager.findBySessionId(session.header.id)
++            ?? this.manager.recordFromPrefs(session.header.id);
+         if (record === undefined)
+             return;
+         switch (event.type) {
+@@ -148,6 +149,8 @@ class OutboundRouter {
+             return;
+         if (event.error === undefined && !this.config.showToolResults)
+             return;
++        if (record.agent === undefined)
++            return;
+         const text = formatToolResult(call.name, call.args, event.raw, this.toolsRegistry, record.agent);
+         if (!text)
+             return;
+diff --git a/lib/session/session-manager.js b/lib/session/session-manager.js
+index 86b1186..0534398 100644
+--- a/lib/session/session-manager.js
++++ b/lib/session/session-manager.js
+@@ -538,6 +538,25 @@ export class SessionManager {
+         }
+         return undefined;
+     }
++    /**
++     * 从 model-prefs 反查 sessionId 对应的 QQ 目标，生成「出站用」轻量 record。
++     *
++     * 场景：DSH 重启后 SessionManager 是新建的，record 只在 QQ 入站时创建
++     * （transport/inbound.js），用户若直接从 DSH 窗口回复，outbound.route
++     * 找不到 record 就会静默丢弃全部出站事件。这里只恢复 replyTarget，
++     * agent/handle 留空（不 resume agent，不抢会话）。
++     */
++    recordFromPrefs(sessionId) {
++        for (const [key, sid] of this.modelResolver.prefs.sessionIds) {
++            if (sid !== sessionId)
++                continue;
++            const match = /^qqbot:[^:]+:(c2c|group|guild):(.+)$/.exec(key);
++            if (match === null)
++                continue;
++            return { sessionId, replyTarget: { scope: match[1], targetId: match[2] }, agent: undefined, handle: undefined };
++        }
++        return undefined;
++    }
+     findByAgent(agent) {
+         for (const record of this.sessions.values()) {
+             if (record.agent === agent)

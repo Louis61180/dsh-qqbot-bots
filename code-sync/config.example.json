@@ -1,0 +1,8 @@
+{
+  "appId": "YOUR_QQ_BOT_APP_ID",
+  "clientSecret": "YOUR_QQ_BOT_CLIENT_SECRET",
+  "openid": "YOUR_QQ_OPENID",
+  "sessionRoot": "C:/Users/you/.dsh/sessions/--C-Users-you-.dsh-code-workspace--",
+  "pollMs": 2000,
+  "maxChunkChars": 1800
+}
