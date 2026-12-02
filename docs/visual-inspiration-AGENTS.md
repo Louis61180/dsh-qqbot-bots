@@ -30,6 +30,9 @@ aesthetic bot. It is generic; it does not contain the private role/preset.
   caption-sidecar patch, the image and caption go out as one message.
 - If an image or caption is missing, skip it and report the file path; do not
   retype or truncate the filename.
+- If the generator reports fewer images than requested, run its `--selftest`
+  probe and tell the user which source failed (HTTP 403, timeout, missing key).
+  Do not just say "no material" — name the failing source.
 
 ## Wallpaper rotation
 
