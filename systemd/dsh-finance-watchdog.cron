@@ -1,0 +1,1 @@
+*/15 * * * * root /opt/dsh/watchdog-finance.sh >> /var/log/dsh-watchdog.log 2>&1

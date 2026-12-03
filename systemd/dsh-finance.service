@@ -1,0 +1,24 @@
+# Example systemd unit for the cloud finance bot.
+# Paths are examples; adjust them to your install.
+# Never put a real public IP, SSH key, AppSecret or API key in this file.
+[Unit]
+Description=DSH QQ bot - finance
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=DSH_HOME=/opt/dsh/finance
+# DEEPSEEK_API_KEY lives in a root-only env file (chmod 600), not in this unit.
+EnvironmentFile=/opt/dsh/finance/.env
+Environment=PATH=/opt/node/bin:/usr/local/bin:/usr/bin:/bin
+WorkingDirectory=/opt/dsh/finance
+ExecStart=/opt/node/bin/node /opt/dsh/runtime/node_modules/@deepseek-ai/dsh/lib/bin.js finance --port 8791 --no-open
+Restart=always
+RestartSec=10
+MemoryMax=650M
+CPUQuota=80%
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

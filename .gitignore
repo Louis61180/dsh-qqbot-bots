@@ -13,7 +13,9 @@ qq-sync.log
 finance-pipeline/items.json
 finance-pipeline/raw/
 finance-pipeline/content.json
+finance-pipeline/extra-content.json
 finance-pipeline/fintech-daily-*.json
+fintech-daily-*.json
 finance-pipeline/terms-used.json
 
 # DSH / bot internals

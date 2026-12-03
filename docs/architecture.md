@@ -19,11 +19,26 @@ DSH QQ plugin (im-qqbot) ---> DSH agent (desktop window or headless instance)
 
 - **code** — a DSH desktop window. The monitor reads the desktop session and
   pushes window-originated final answers to QQ.
-- **finance** — a headless DSH instance. A daily pipeline produces terms and
-  cards; the QQ plugin sends them as normal replies.
+- **finance** — a headless DSH instance on a small Linux server under systemd
+  (`dsh-finance.service`). A daily pipeline produces terms and cards; the QQ
+  plugin sends them as normal replies. The Windows PC can be off.
 - **aesthetic** — a headless DSH instance. A visual-inspiration workflow writes
   an image plus a caption sidecar; the patched media sender attaches the
   caption to the image message.
+
+## Cloud + local split
+
+```text
+Windows PC                          Linux server (systemd)
+  code (DSH window) + monitor         finance (headless DSH)
+  aesthetic (8790)                     |  @tencent-connect/dsh-qqbot
+        |                              v
+        +---- QQ (Tencent) <----------+
+```
+
+One appId = one connection. Keep `finance-cloud.marker` on Windows so the local
+finance start cannot steal the cloud appId; see `docs/cloud-hybrid.md` for the
+fallback procedure.
 
 ## Why a monitor instead of only the plugin
 
